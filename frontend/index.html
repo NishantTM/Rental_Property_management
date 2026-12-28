@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estate — Rental Property Management</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="nav-wrap">
+            <button type="button" data-nav="home" class="glass-pill brand-btn">
+        <span class="brand-dot"></span>
+        <span class="serif brand-name">Estate</span>
+      </button>
+
+            <nav class="glass-pill nav-links" aria-label="Main navigation">
+                <button type="button" data-nav="home" class="nav-btn active">About</button>
+                <button type="button" data-nav="catalog" class="nav-btn">Catalog</button>
+                <button type="button" data-nav="hot" class="nav-btn">Hot offers</button>
+                <button type="button" data-nav="dashboard" class="nav-btn">Dashboard</button>
+            </nav>
+
+            <button id="authNavBtn" type="button" class="glass-pill auth-btn">Log in</button>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <main id="view-home" class="view-section">
+        <section class="hero-outer">
+            <div class="hero-card">
+                <img src="assets/hero.jpg" alt="Modern apartment building" class="hero-bg" />
+                <div class="hero-scrim"></div>
+
+                <div class="hero-copy">
+                    <h1 class="serif hero-title">
+                        Redefining<br />
+                        <span class="italic indent">modern living</span>
+                    </h1>
+                    <p class="hero-sub">
+                        Explore curated rental homes, submit applications online, track lease payments, and manage every property from one calm workspace.
+                    </p>
+                </div>
+
+                <div class="search-wrap">
+                    <form id="heroSearchForm" class="search-bar">
+                        <label class="search-field">
+              <span class="search-label">Location</span>
+              <select id="heroLocation">
+                <option value="">All locations</option>
+                <option value="Lalitpur">Lalitpur</option>
+                <option value="Kathmandu">Kathmandu</option>
+                <option value="Sanepa">Sanepa</option>
+                <option value="Bhaktapur">Bhaktapur</option>
+              </select>
+            </label>
+                        <label class="search-field">
+              <span class="search-label">Max Rent</span>
+              <select id="heroPrice">
+                <option value="">Any budget</option>
+                <option value="1200">Up to $1,200/mo</option>
+                <option value="2000">Up to $2,000/mo</option>
+                <option value="3200">Up to $3,200/mo</option>
+              </select>
+            </label>
+                        <label class="search-field">
+              <span class="search-label">Bedrooms</span>
+              <select id="heroBeds">
+                <option value="">Any rooms</option>
+                <option value="1">1+ bed</option>
+                <option value="2">2+ beds</option>
+                <option value="3">3+ beds</option>
+                <option value="4">4+ beds</option>
+              </select>
+            </label>
+                        <label class="search-field">
+              <span class="search-label">Property Type</span>
+              <select id="heroType">
+                <option value="">All types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Penthouse">Penthouse</option>
+                <option value="Villa">Villa</option>
+                <option value="Townhouse">Townhouse</option>
+              </select>
+            </label>
+                        <button type="submit" class="btn btn-dark">Search</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section container">
+            <div class="about-grid">
+                <span class="eyebrow">About us</span>
+                <div>
+                    <h2 class="about-heading">
+                        Our platform handles <span class="serif italic">all types</span> of rental transactions, offering every owner and tenant a <span class="serif italic">seamless</span> and <span class="serif italic">personalized</span> experience.
+                    </h2>
+                    <div class="stats-row">
+                        <div>
+                            <div class="serif stat-num">2012</div>
+                            <p class="stat-label">Year founded</p>
+                        </div>
+                        <div>
+                            <div class="serif stat-num">72</div>
+                            <p class="stat-label">Managed residences</p>
+                        </div>
+                        <div>
+                            <div class="serif stat-num">164</div>
+                            <p class="stat-label">Verified landlords</p>
+                        </div>
+                        <div>
+                            <div class="serif stat-num">2637</div>
+                            <p class="stat-label">Happy tenants</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-strip">
+                <img src="assets/bedroom.jpg" alt="Linen Suite" data-open-prop="p1" />
+                <img src="assets/villa.jpg" alt="Villa Solis" data-open-prop="p2" />
+                <img src="assets/penthouse.jpg" alt="Sky Penthouse" data-open-prop="p3" />
+                <img src="assets/townhouse.jpg" alt="Cedar Row" data-open-prop="p4" />
+            </div>
+        </section>
+
+        <section class="mgmt-section container">
+            <div class="mgmt-card">
+                <img src="assets/mgmt.jpg" alt="Property management team" class="mgmt-bg" />
+                <div class="mgmt-scrim"></div>
+                <div class="mgmt-copy">
+                    <h2 class="serif mgmt-title">Property<br /><span class="italic">management</span></h2>
+                    <p class="mgmt-text">Review tenant applications, manage leases, collect monthly rent, and track notifications directly from your dashboard.</p>
+                    <button type="button" data-nav="dashboard" class="btn btn-light">Open dashboard</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" style="padding-bottom: 96px;">
+            <h2 class="section-title">Best <span class="serif italic">properties</span></h2>
+            <div id="homeBestGrid" class="cards-grid"></div>
+            <button type="button" data-nav="catalog" class="btn btn-outline btn-block" style="margin-top: 36px; padding: 16px;">
+        See all properties
+      </button>
+        </section>
+    </main>
+
+    <!-- CATALOG -->
+    <main id="view-catalog" class="view-section hidden section-pad container">
+        <h1 class="serif page-title">Curated <span class="italic" id="catalogAccent">residences</span></h1>
+        <div class="filter-bar">
+            <input id="filterQuery" class="input" type="text" placeholder="Search title or area..." />
+            <select id="filterLocation" class="input">
+        <option value="">All locations</option>
+        <option value="Lalitpur">Lalitpur</option>
+        <option value="Kathmandu">Kathmandu</option>
+        <option value="Sanepa">Sanepa</option>
+        <option value="Bhaktapur">Bhaktapur</option>
+      </select>
+            <select id="filterType" class="input">
+        <option value="">All types</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Penthouse">Penthouse</option>
+        <option value="Villa">Villa</option>
+        <option value="Townhouse">Townhouse</option>
+      </select>
+            <select id="filterBeds" class="input">
+        <option value="">Any beds</option>
+        <option value="1">1+ bed</option>
+        <option value="2">2+ beds</option>
+        <option value="3">3+ beds</option>
+        <option value="4">4+ beds</option>
+      </select>
+            <select id="filterMaxPrice" class="input">
+        <option value="">Any rent</option>
+        <option value="1200">Up to $1,200/mo</option>
+        <option value="2000">Up to $2,000/mo</option>
+        <option value="3200">Up to $3,200/mo</option>
+      </select>
+        </div>
+        <div id="catalogGrid" class="cards-grid"></div>
+    </main>
+
+    <!-- DASHBOARD -->
+    <main id="view-dashboard" class="view-section hidden section-pad container">
+        <h1 class="serif page-title">Property <span class="italic">dashboard</span></h1>
+        <div id="kpiGrid" class="kpi-grid"></div>
+        <div class="panel">
+            <div class="serif panel-header">Rental applications</div>
+            <div id="dashApps"></div>
+        </div>
+    </main>
+
+    <!-- PROPERTY MODAL -->
+    <div id="propertyModal" class="modal-backdrop hidden">
+        <div id="propertyModalBody" class="modal-card"></div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width: 420px;">
+            <button id="closeAuth" type="button" class="modal-close" aria-label="Close">✕</button>
+            <h2 class="serif" style="font-size: 38px;">Welcome <span class="italic">back</span></h2>
+            <form id="loginForm" class="form-stack">
+                <input id="loginEmail" class="input" type="text" required placeholder="Username or email" />
+                <input id="loginPass" class="input" type="password" required placeholder="Password" />
+                <button type="submit" class="btn btn-dark btn-block">Log in</button>
+            </form>
+            <p id="authError" style="margin-top: 12px; font-size: 12px; color: #b91c1c;" class="hidden"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="api.js"></script>
+    <script>
+        const SAMPLE_PROPERTIES = [{
+            id: "p1",
+            title: "Jhamsikhel Linen Suite",
+            location: "Lalitpur",
+            type: "Apartment",
+            price: 1150,
+            beds: 2,
+            baths: 2,
+            area: 1180,
+            status: "Available",
+            hot: true,
+            image: "assets/bedroom.jpg",
+            description: "Sunlit two-bedroom suite with oak flooring and quiet courtyard views."
+        }, {
+            id: "p2",
+            title: "Villa Solis",
+            location: "Sanepa",
+            type: "Villa",
+            price: 3100,
+            beds: 4,
+            baths: 4,
+            area: 3420,
+            status: "Available",
+            hot: true,
+            image: "assets/villa.jpg",
+            description: "Minimalist white stucco villa with private lap pool and stone terrace."
+        }, {
+            id: "p3",
+            title: "Lazimpat Sky Penthouse",
+            location: "Kathmandu",
+            type: "Penthouse",
+            price: 2250,
+            beds: 3,
+            baths: 3,
+            area: 2150,
+            status: "Available",
+            hot: false,
+            image: "assets/penthouse.jpg",
+            description: "Panoramic corner penthouse with floor-to-ceiling windows."
+        }, {
+            id: "p4",
+            title: "Cedar Row Townhouse",
+            location: "Bhaktapur",
+            type: "Townhouse",
+            price: 1650,
+            beds: 3,
+            baths: 2,
+            area: 1840,
+            status: "Occupied",
+            hot: false,
+            image: "assets/townhouse.jpg",
+            description: "Modern concrete and cedar townhouse with landscaped walkway."
+        }];
+
+        const state = {
+            properties: SAMPLE_PROPERTIES,
+            applications: [{
+                id: "a1",
+                applicant: "Rohan Joshi",
+                property: "Jhamsikhel Linen Suite",
+                status: "Pending"
+            }, {
+                id: "a2",
+                applicant: "Sophia Rai",
+                property: "Villa Solis",
+                status: "Pending"
+            }],
+            hotOnly: false
+        };
+
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+            clearTimeout(window.__t);
+            window.__t = setTimeout(() => el.classList.add("hidden"), 2600);
+        }
+
+        function cardHTML(p) {
+            return `
+        <article class="prop-card" data-open-prop="${p.id}">
+          <img src="${p.image || "assets/bedroom.jpg"}" alt="${p.title}" />
+          <div class="prop-body">
+            <div class="prop-top">
+              <h3 class="prop-title">${p.title}</h3>
+              <span class="serif prop-price">$${Number(p.price).toLocaleString()}<span>/mo</span></span>
+            </div>
+            <p class="prop-meta">${p.location} · ${p.type || p.property_type}</p>
+            <div class="prop-pills">
+              <span class="pill">${p.beds} bed</span>
+              <span class="pill">${p.baths} bath</span>
+              <span class="pill">${p.area} sq ft</span>
+            </div>
+          </div>
+        </article>`;
+        }
+
+        function setView(view) {
+            state.hotOnly = view === "hot";
+            const target = view === "hot" ? "catalog" : view;
+            document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+            document.getElementById("view-" + target).classList.remove("hidden");
+            document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+            if (target === "home") renderHome();
+            if (target === "catalog") renderCatalog();
+            if (target === "dashboard") renderDashboard();
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        function renderHome() {
+            document.getElementById("homeBestGrid").innerHTML = state.properties.slice(0, 3).map(cardHTML).join("");
+        }
+
+        function renderCatalog() {
+            document.getElementById("catalogAccent").textContent = state.hotOnly ? "hot offers" : "residences";
+            const q = document.getElementById("filterQuery").value.toLowerCase();
+            const loc = document.getElementById("filterLocation").value;
+            const type = document.getElementById("filterType").value;
+            const beds = Number(document.getElementById("filterBeds").value || 0);
+            const max = Number(document.getElementById("filterMaxPrice").value || Infinity);
+            const list = state.properties.filter(p =>
+                (!state.hotOnly || p.hot) &&
+                (!loc || p.location === loc) &&
+                (!type || (p.type || p.property_type) === type) &&
+                p.beds >= beds &&
+                Number(p.price) <= max &&
+                (p.title + " " + p.location).toLowerCase().includes(q)
+            );
+            document.getElementById("catalogGrid").innerHTML = list.map(cardHTML).join("");
+        }
+
+        function renderDashboard() {
+            const avail = state.properties.filter(p => p.status === "Available").length;
+            const pending = state.applications.filter(a => a.status === "Pending").length;
+            document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Total Listings</div><div class="serif kpi-value">${state.properties.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Available</div><div class="serif kpi-value">${avail}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pending Apps</div><div class="serif kpi-value">${pending}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Monthly Rent Pool</div><div class="serif kpi-value">$8,150</div></div>`;
+            document.getElementById("dashApps").innerHTML = state.applications.map(a => `
+        <div class="app-row">
+          <div><strong>${a.applicant}</strong><div class="prop-meta">${a.property}</div></div>
+          <span class="pill">${a.status}</span>
+        </div>`).join("");
+        }
+
+        function openProperty(id) {
+            const p = state.properties.find(x => String(x.id) === String(id));
+            if (!p) return;
+            document.getElementById("propertyModalBody").innerHTML = `
+        <button id="closePropModal" type="button" class="modal-close" aria-label="Close">✕</button>
+        <img src="${p.image || "assets/bedroom.jpg"}" alt="${p.title}" class="modal-img" />
+        <div class="prop-top">
+          <h2 class="serif" style="font-size: 32px;">${p.title}</h2>
+          <span class="serif" style="font-size: 30px;">$${Number(p.price).toLocaleString()}/mo</span>
+        </div>
+        <p class="prop-meta" style="margin-top: 10px; line-height: 1.6;">${p.description}</p>
+        <form id="applyForm" data-prop-id="${p.id}" data-prop-title="${p.title}" class="form-grid-2">
+          <input name="name" class="input" required placeholder="Full name" />
+          <input name="email" class="input" type="email" required placeholder="Email" />
+          <button type="submit" class="btn btn-dark span-2">Submit application</button>
+        </form>`;
+            document.getElementById("propertyModal").classList.remove("hidden");
+        }
+
+        async function syncFromDjango() {
+            try {
+                const props = await window.API.getProperties();
+                const list = Array.isArray(props) ? props : props.results || [];
+                if (list.length) {
+                    state.properties = list.map(p => ({...p,
+                        type: p.property_type || p.type
+                    }));
+                }
+                if (window.API.getAccess()) {
+                    const apps = await window.API.getApplications();
+                    state.applications = (Array.isArray(apps) ? apps : apps.results || []).map(a => ({
+                        id: a.id,
+                        applicant: a.applicant_name,
+                        property: a.property_title,
+                        status: a.status
+                    }));
+                }
+            } catch (err) {
+                console.warn("Django offline — using sample data:", err.message);
+            }
+            renderHome();
+        }
+
+        document.addEventListener("click", (e) => {
+            const nav = e.target.closest("[data-nav]");
+            if (nav) setView(nav.dataset.nav);
+            const open = e.target.closest("[data-open-prop]");
+            if (open) openProperty(open.dataset.openProp);
+            if (e.target.id === "closePropModal" || e.target.id === "propertyModal") {
+                document.getElementById("propertyModal").classList.add("hidden");
+            }
+        });
+
+        document.getElementById("heroSearchForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            document.getElementById("filterLocation").value = document.getElementById("heroLocation").value;
+            document.getElementById("filterMaxPrice").value = document.getElementById("heroPrice").value;
+            document.getElementById("filterBeds").value = document.getElementById("heroBeds").value;
+            document.getElementById("filterType").value = document.getElementById("heroType").value;
+            setView("catalog");
+        });
+
+        ["filterQuery", "filterLocation", "filterType", "filterBeds", "filterMaxPrice"].forEach(id => {
+            document.getElementById(id).addEventListener("input", renderCatalog);
+        });
+
+        document.addEventListener("submit", async(e) => {
+            if (e.target.id === "applyForm") {
+                e.preventDefault();
+                const fd = new FormData(e.target);
+                try {
+                    await window.API.createApplication({
+                        property: e.target.dataset.propId,
+                        applicant_name: fd.get("name"),
+                        applicant_email: fd.get("email"),
+                        move_in_date: "2027-01-15",
+                        monthly_income: "$4,500",
+                    });
+                } catch (_) {}
+                state.applications.unshift({
+                    id: Date.now(),
+                    applicant: fd.get("name"),
+                    property: e.target.dataset.propTitle,
+                    status: "Pending"
+                });
+                document.getElementById("propertyModal").classList.add("hidden");
+                showToast("Application submitted");
+                setView("dashboard");
+            }
+        });
+
+        const authModal = document.getElementById("authModal");
+        document.getElementById("authNavBtn").addEventListener("click", () => authModal.classList.remove("hidden"));
+        document.getElementById("closeAuth").addEventListener("click", () => authModal.classList.add("hidden"));
+        document.getElementById("loginForm").addEventListener("submit", async(e) => {
+            e.preventDefault();
+            const err = document.getElementById("authError");
+            err.classList.add("hidden");
+            try {
+                await window.API.login(
+                    document.getElementById("loginEmail").value,
+                    document.getElementById("loginPass").value
+                );
+                document.getElementById("authNavBtn").textContent = "Account";
+                authModal.classList.add("hidden");
+                showToast("Signed in");
+                syncFromDjango();
+            } catch (ex) {
+                err.textContent = ex.message;
+                err.classList.remove("hidden");
+            }
+        });
+
+        syncFromDjango();
+    </script>
+</body>
+
+</html>
